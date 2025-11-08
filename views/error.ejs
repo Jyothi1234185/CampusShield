@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - Campus Shield</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="error-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                Campus Shield
+            </a>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <div class="error-container">
+            <div class="error-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h1><%= message || 'An error occurred' %></h1>
+            <% if (typeof error !== 'undefined' && error.stack) { %>
+                <details class="error-details">
+                    <summary>Technical Details</summary>
+                    <pre><%= error.stack %></pre>
+                </details>
+            <% } %>
+            <a href="/" class="btn btn-primary">
+                <i class="fas fa-home"></i>
+                Go to Home
+            </a>
+        </div>
+    </main>
+</body>
+</html>

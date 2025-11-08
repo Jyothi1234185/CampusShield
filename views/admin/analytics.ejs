@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Admin Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <nav class="navbar admin">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                Campus Shield
+            </a>
+            
+            <div class="nav-menu">
+                <a href="/admin/dashboard" class="nav-link">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="/admin/complaints" class="nav-link">
+                    <i class="fas fa-list"></i> All Complaints
+                </a>
+                <a href="/admin/analytics" class="nav-link active">
+                    <i class="fas fa-chart-line"></i> Analytics
+                </a>
+                
+                <div class="nav-user">
+                    <span class="user-badge admin"><%= user.name.charAt(0).toUpperCase() %></span>
+                    <span class="user-name"><%= user.name %></span>
+                    <span class="user-role">Admin</span>
+                    <a href="/logout" class="btn btn-logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <main class="analytics-page">
+        <div class="analytics-header">
+            <div>
+                <h1>Real-Time Analytics</h1>
+                <p class="subtitle">Visual insights and data analysis of ragging complaints</p>
+            </div>
+        </div>
+        
+        <div class="analytics-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-pie"></i> Complaints by Department</h3>
+                    <p>Distribution of complaints across departments</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="departmentChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-bar"></i> Status Distribution</h3>
+                    <p>Current status of all complaints</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Severity Levels</h3>
+                    <p>Breakdown by severity</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="severityChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-card chart-wide">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-line"></i> Complaints Over Time</h3>
+                    <p>Trend analysis for the last 30 days</p>
+                    <div class="chart-controls">
+                        <select id="timelinePeriod" class="form-control-sm">
+                            <option value="7">Last 7 Days</option>
+                            <option value="30" selected>Last 30 Days</option>
+                            <option value="60">Last 60 Days</option>
+                            <option value="90">Last 90 Days</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="timelineChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-card chart-wide">
+                <div class="chart-header">
+                    <h3><i class="fas fa-fire"></i> Ragging Hotspots</h3>
+                    <p>Locations with the highest number of incidents</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="hotspotChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+<script>
+    // Chart configurations
+    const chartColors = {
+        blue: '#3b82f6',
+        red: '#ef4444',
+        green: '#10b981',
+        yellow: '#f59e0b',
+        purple: '#8b5cf6',
+        pink: '#ec4899',
+        cyan: '#06b6d4',
+        lime: '#84cc16',
+        orange: '#f97316',
+        indigo: '#6366f1'
+    };
+    
+    // Load all charts
+    async function loadCharts() {
+        await Promise.all([
+            loadDepartmentChart(),
+            loadStatusChart(),
+            loadSeverityChart(),
+            loadTimelineChart(30),
+            loadHotspotChart()
+        ]);
+    }
+    
+    // Department Chart
+    async function loadDepartmentChart() {
+        const response = await fetch('/analytics/department-stats');
+        const data = await response.json();
+        
+        const ctx = document.getElementById('departmentChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: data.map(d => d.department),
+                datasets: [{
+                    data: data.map(d => d.count),
+                    backgroundColor: Object.values(chartColors)
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right'
+                    }
+                }
+            }
+        });
+    }
+    
+    // Status Chart
+    async function loadStatusChart() {
+            const response = await fetch('/analytics/status-stats');
+            const data = await response.json();
+            
+            const ctx = document.getElementById('statusChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: data.map(d => d.status.replace('_', ' ').toUpperCase()),
+                    datasets: [{
+                        data: data.map(d => d.count),
+                        backgroundColor: [chartColors.red, chartColors.yellow, chartColors.blue, chartColors.green, chartColors.purple]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Severity Chart
+        async function loadSeverityChart() {
+            const response = await fetch('/analytics/severity-stats');
+            const data = await response.json();
+            
+            const ctx = document.getElementById('severityChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.map(d => d.severity.toUpperCase()),
+                    datasets: [{
+                        label: 'Number of Complaints',
+                        data: data.map(d => d.count),
+                        backgroundColor: [chartColors.red, chartColors.orange, chartColors.yellow, chartColors.green]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Timeline Chart
+        let timelineChart;
+        async function loadTimelineChart(period) {
+            const response = await fetch(`/analytics/timeline-stats?period=${period}`);
+            const data = await response.json();
+            
+            const ctx = document.getElementById('timelineChart').getContext('2d');
+            
+            if (timelineChart) {
+                timelineChart.destroy();
+            }
+            
+            timelineChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: data.map(d => new Date(d.date).toLocaleDateString()),
+                    datasets: [{
+                        label: 'Number of Complaints',
+                        data: data.map(d => d.count),
+                        borderColor: chartColors.blue,
+                        backgroundColor: chartColors.blue + '20',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Hotspot Chart
+        async function loadHotspotChart() {
+            const response = await fetch('/analytics/hotspot-stats');
+            const data = await response.json();
+            
+            const ctx = document.getElementById('hotspotChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.map(d => d.location),
+                    datasets: [{
+                        label: 'Number of Incidents',
+                        data: data.map(d => d.count),
+                        backgroundColor: chartColors.red
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Timeline period change
+        document.getElementById('timelinePeriod').addEventListener('change', (e) => {
+            loadTimelineChart(e.target.value);
+        });
+        
+        // Load all charts on page load
+        loadCharts();
+</script>
+</body>
+</html>

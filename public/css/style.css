@@ -1,0 +1,106 @@
+/* Main CSS File - Imports all modules */
+@import url('base.css');
+@import url('navbar.css');
+@import url('buttons.css');
+@import url('forms.css');
+@import url('alerts.css');
+@import url('badges.css');
+@import url('cards.css');
+@import url('dashboard.css');
+@import url('table.css');
+@import url('landing.css');
+@import url('auth.css');
+@import url('detail.css');
+@import url('timeline.css');
+@import url('analytics.css');
+@import url('status.css');
+@import url('footer.css');
+
+/* Additional Utilities */
+.form-container {
+    max-width: 900px;
+    margin: 2rem auto;
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.update-form {
+    background: white;
+}
+
+.complaints-list {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .nav-menu {
+        gap: 1rem;
+    }
+    
+    .stats-grid,
+    .stats-grid-4 {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard {
+        padding: 1rem;
+    }
+    
+    .nav-container {
+        padding: 0 1rem;
+    }
+    
+    .nav-menu {
+        flex-wrap: wrap;
+    }
+    
+    .stats-grid,
+    .stats-grid-4 {
+        grid-template-columns: 1fr;
+    }
+    
+    .dashboard-grid,
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero-actions,
+    .cta-buttons,
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .filters-form {
+        grid-template-columns: 1fr;
+    }
+    
+    table {
+        font-size: 0.875rem;
+    }
+    
+    th, td {
+        padding: 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.75rem;
+    }
+    
+    .btn-large {
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+    }
+}

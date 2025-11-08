@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Complaints - Admin Portal</title>
+    <link rel="stylesheet" href="/css/style.css?v=<%= Date.now() %>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar admin">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                Campus Shield
+            </a>
+            
+            <div class="nav-menu">
+                <a href="/admin/dashboard" class="nav-link">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="/admin/complaints" class="nav-link active">
+                    <i class="fas fa-list"></i> All Complaints
+                </a>
+                <a href="/admin/analytics" class="nav-link">
+                    <i class="fas fa-chart-line"></i> Analytics
+                </a>
+                
+                <div class="nav-user">
+                    <span class="user-badge admin"><%= user.name.charAt(0).toUpperCase() %></span>
+                    <span class="user-name"><%= user.name %></span>
+                    <span class="user-role">Admin</span>
+                    <a href="/logout" class="btn btn-logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <div class="page-header">
+            <h1>All Complaints</h1>
+            <p>Manage and review all filed complaints</p>
+        </div>
+        
+        <div class="filters-section">
+            <form action="/admin/complaints" method="GET" class="filters-form">
+                <div class="filter-group">
+                    <label for="status">Status</label>
+                    <select name="status" id="status">
+                        <option value="">All Statuses</option>
+                        <option value="pending" <%= filters.status === 'pending' ? 'selected' : '' %>>Pending</option>
+                        <option value="under_review" <%= filters.status === 'under_review' ? 'selected' : '' %>>Under Review</option>
+                        <option value="investigating" <%= filters.status === 'investigating' ? 'selected' : '' %>>Investigating</option>
+                        <option value="resolved" <%= filters.status === 'resolved' ? 'selected' : '' %>>Resolved</option>
+                        <option value="rejected" <%= filters.status === 'rejected' ? 'selected' : '' %>>Rejected</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="department">Department</label>
+                    <select name="department" id="department">
+                        <option value="">All Departments</option>
+                        <% departments.forEach(dept => { %>
+                            <option value="<%= dept.department %>" <%= filters.department === dept.department ? 'selected' : '' %>>
+                                <%= dept.department %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="severity">Severity</label>
+                    <select name="severity" id="severity">
+                        <option value="">All Severities</option>
+                        <option value="low" <%= filters.severity === 'low' ? 'selected' : '' %>>Low</option>
+                        <option value="medium" <%= filters.severity === 'medium' ? 'selected' : '' %>>Medium</option>
+                        <option value="high" <%= filters.severity === 'high' ? 'selected' : '' %>>High</option>
+                        <option value="critical" <%= filters.severity === 'critical' ? 'selected' : '' %>>Critical</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="search">Search</label>
+                    <input type="text" name="search" id="search" placeholder="Search by title or description" value="<%= filters.search || '' %>">
+                </div>
+                
+                <div class="filter-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-filter"></i> Apply Filters
+                    </button>
+                    <a href="/admin/complaints" class="btn btn-outline">
+                        <i class="fas fa-redo"></i> Reset
+                    </a>
+                </div>
+            </form>
+        </div>
+        
+        <% if (complaints.length === 0) { %>
+            <div class="empty-state">
+                <i class="fas fa-file-alt"></i>
+                <h3>No complaints found</h3>
+                <p>No complaints match your current filters.</p>
+            </div>
+        <% } else { %>
+            <div class="complaints-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Complaint ID</th>
+                            <th>Title</th>
+                            <th>Reported By</th>
+                            <th>Department</th>
+                            <th>Location</th>
+                            <th>Severity</th>
+                            <th>Status</th>
+                            <th>Assigned To</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% complaints.forEach(complaint => { %>
+                            <tr>
+                                <td><code><%= complaint.complaint_id %></code></td>
+                                <td><%= complaint.title %></td>
+                                <td>
+                                    <% if (complaint.is_anonymous) { %>
+                                        <span class="text-muted">
+                                            <i class="fas fa-user-secret"></i> Anonymous
+                                        </span>
+                                    <% } else { %>
+                                        <%= complaint.user_name %><br>
+                                        <small class="text-muted"><%= complaint.student_id %></small>
+                                    <% } %>
+                                </td>
+                                <td><%= complaint.department %></td>
+                                <td><%= complaint.location %></td>
+                                <td>
+                                    <span class="badge badge-severity-<%= complaint.severity %>">
+                                        <%= complaint.severity %>
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge badge-<%= complaint.status %>">
+                                        <%= complaint.status.replace('_', ' ') %>
+                                    </span>
+                                </td>
+                                <td>
+                                    <% if (complaint.assigned_to_name) { %>
+                                        <%= complaint.assigned_to_name %>
+                                    <% } else { %>
+                                        <span class="text-muted">Unassigned</span>
+                                    <% } %>
+                                </td>
+                                <td><%= new Date(complaint.created_at).toLocaleDateString() %></td>
+                                <td>
+                                    <a href="/admin/complaint/<%= complaint.complaint_id %>" class="btn btn-sm btn-primary">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        <% } %>
+    </main>
+</body>
+</html>

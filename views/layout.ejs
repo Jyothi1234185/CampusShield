@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= typeof title !== 'undefined' ? title + ' - ' : '' %>Campus Shield</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <% if (typeof extraCSS !== 'undefined') { %>
+        <link rel="stylesheet" href="<%= extraCSS %>">
+    <% } %>
+</head>
+<body>
+    <% if (typeof hideNav === 'undefined' || !hideNav) { %>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                Campus Shield
+            </a>
+            
+            <div class="nav-menu">
+                <% if (user) { %>
+                    <% if (user.role === 'admin') { %>
+                        <a href="/admin/dashboard" class="nav-link">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                        <a href="/admin/complaints" class="nav-link">
+                            <i class="fas fa-list"></i> All Complaints
+                        </a>
+                        <a href="/admin/analytics" class="nav-link">
+                            <i class="fas fa-chart-line"></i> Analytics
+                        </a>
+                    <% } else { %>
+                        <a href="/student/dashboard" class="nav-link">
+                            <i class="fas fa-home"></i> Dashboard
+                        </a>
+                        <a href="/student/file-complaint" class="nav-link">
+                            <i class="fas fa-plus-circle"></i> File Complaint
+                        </a>
+                        <a href="/student/track-complaints" class="nav-link">
+                            <i class="fas fa-search"></i> Track Complaints
+                        </a>
+                    <% } %>
+                    
+                    <div class="nav-user">
+                        <span class="user-name">
+                            <i class="fas fa-user-circle"></i> <%= user.name %>
+                        </span>
+                        <a href="/logout" class="btn btn-logout">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </div>
+                <% } else { %>
+                    <a href="/login" class="btn btn-primary">Login</a>
+                <% } %>
+            </div>
+        </div>
+    </nav>
+    <% } %>
+    
+    <% if (success) { %>
+        <div class="alert alert-success">
+            <i class="fas fa-check-circle"></i>
+            <%= success %>
+        </div>
+    <% } %>
+    
+    <% if (error) { %>
+        <div class="alert alert-error">
+            <i class="fas fa-exclamation-circle"></i>
+            <%= error %>
+        </div>
+    <% } %>
+    
+    <main class="main-content">
+        <%- body %>
+    </main>
+    
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Campus Shield. All rights reserved.</p>
+            <p class="footer-links">
+                <a href="/complaints/track">Track Anonymous Complaint</a> |
+                <a href="/complaints/anonymous">Report Anonymously</a>
+            </p>
+        </div>
+    </footer>
+    
+    <% if (typeof extraJS !== 'undefined') { %>
+        <script src="<%= extraJS %>"></script>
+    <% } %>
+</body>
+</html>

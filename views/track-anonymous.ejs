@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Anonymous Complaint - Campus Shield</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-page">
+    <nav class="navbar transparent">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                Campus Shield
+            </a>
+            <div class="nav-menu">
+                <a href="/login" class="btn btn-outline">Login</a>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="icon-badge purple">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h2>Track Anonymous Complaint</h2>
+                <p>Enter your Complaint ID to check the status</p>
+            </div>
+            
+            <% if (typeof error !== 'undefined' && error) { %>
+                <div class="alert alert-error">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <%= error %>
+                </div>
+            <% } %>
+            
+            <form action="/complaints/track" method="POST" class="auth-form">
+                <div class="form-group">
+                    <label for="complaint_id">
+                        <i class="fas fa-hashtag"></i>
+                        Complaint ID
+                    </label>
+                    <input 
+                        type="text" 
+                        id="complaint_id" 
+                        name="complaint_id" 
+                        placeholder="ARC-XXXXXXXX"
+                        required
+                        pattern="ARC-[A-Z0-9]{8}"
+                        title="Please enter a valid Complaint ID (Format: ARC-XXXXXXXX)"
+                        style="text-transform: uppercase;"
+                    >
+                    <small class="text-muted">Format: ARC-XXXXXXXX</small>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-search"></i>
+                    Track Complaint
+                </button>
+            </form>
+            
+            <div class="auth-footer">
+                <p class="text-muted">
+                    <i class="fas fa-info-circle"></i>
+                    Don't have a Complaint ID? <a href="/complaints/anonymous">File a complaint</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Convert complaint ID to uppercase before submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const input = document.getElementById('complaint_id');
+            input.value = input.value.toUpperCase().trim();
+        });
+        
+        // Also convert to uppercase while typing
+        document.getElementById('complaint_id').addEventListener('input', function(e) {
+            this.value = this.value.toUpperCase();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Submitted - Campus Shield</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="success-page">
+    <nav class="navbar transparent">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                Campus Shield
+            </a>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <div class="success-container">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h1>Complaint Submitted Successfully!</h1>
+            
+            <% if (isAnonymous) { %>
+                <p class="success-message">
+                    Your anonymous complaint has been received and is being reviewed by our team.
+                </p>
+                
+                <div class="complaint-id-card">
+                    <h3>Your Complaint ID</h3>
+                    <div class="complaint-id-display">
+                        <code id="complaintIdText"><%= complaintId %></code>
+                        <button id="copyBtn" class="btn btn-sm btn-outline" title="Copy to clipboard">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <p class="text-warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <strong>IMPORTANT:</strong> Please save this Complaint ID. You'll need it to track your complaint status.
+                    </p>
+                </div>
+                
+                <div class="next-steps">
+                    <h3>What Happens Next?</h3>
+                    <ol>
+                        <li>Your complaint will be reviewed by our team within 24 hours</li>
+                        <li>An investigation will be initiated based on the severity</li>
+                        <li>You can track the status using your Complaint ID</li>
+                        <li>Updates will be reflected in the tracking system</li>
+                    </ol>
+                </div>
+                
+                <div class="action-buttons">
+                    <a href="/complaints/track" class="btn btn-primary">
+                        <i class="fas fa-search"></i>
+                        Track Your Complaint
+                    </a>
+                    <a href="/" class="btn btn-outline">
+                        <i class="fas fa-home"></i>
+                        Go to Home
+                    </a>
+                </div>
+            <% } else { %>
+                <p class="success-message">
+                    Your complaint has been received and is being reviewed by our team.
+                </p>
+                
+                <div class="complaint-id-card">
+                    <h3>Your Complaint ID</h3>
+                    <div class="complaint-id-display">
+                        <code><%= complaintId %></code>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <a href="/student/dashboard" class="btn btn-primary">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Go to Dashboard
+                    </a>
+                    <a href="/student/track-complaints" class="btn btn-outline">
+                        <i class="fas fa-search"></i>
+                        Track Complaints
+                    </a>
+                </div>
+            <% } %>
+        </div>
+    </main>
+    
+    <script>
+        <% if (isAnonymous) { %>
+        // Copy to clipboard functionality
+        document.getElementById('copyBtn').addEventListener('click', function() {
+            const complaintId = document.getElementById('complaintIdText').textContent;
+            navigator.clipboard.writeText(complaintId).then(() => {
+                const btn = this;
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                btn.classList.add('btn-success');
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.classList.remove('btn-success');
+                }, 2000);
+            });
+        });
+        <% } %>
+    </script>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Shield - Your Safety, Our Priority</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .modern-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modern-hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -250px;
+            right: -250px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .modern-hero::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -150px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .hero-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-left h1 {
+            font-size: 5rem;
+            color: #ffffff;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .hero-left .tagline {
+            font-size: 2.5rem;
+            color: #ffffff;
+            margin-bottom: 2rem;
+            line-height: 1.4;
+            font-weight: 600;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+            animation: slideInLeft 0.8s ease-out 0.2s both;
+        }
+
+        .hero-left p {
+            font-size: 1.1rem;
+            color: #ffffff;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            font-weight: 400;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            animation: slideInLeft 0.8s ease-out 0.3s both;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .action-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            animation: slideInLeft 0.8s ease-out 0.4s both;
+        }
+
+        .action-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .action-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+
+        .action-card i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .action-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #5b21b6;
+            font-weight: 600;
+        }
+
+        .action-card p {
+            color: #1f2937;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .quick-link {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            animation: slideInLeft 0.8s ease-out 0.6s both;
+        }
+
+        .quick-link:hover {
+            background: rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+        }
+
+        .hero-right {
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .stats-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            background: #fce7f3;
+            border-radius: 12px;
+            color: #1f2937;
+        }
+
+        .stat-item h2 {
+            font-size: 3rem;
+            margin: 0;
+            color: #000000;
+            font-weight: 700;
+        }
+
+        .stat-item p {
+            margin: 0.5rem 0 0;
+            color: #831843;
+            font-weight: 600;
+        }
+
+        .stat-item i {
+            color: #ec4899;
+        }
+
+
+        @media (max-width: 968px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-left h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero-left .tagline {
+                font-size: 1.25rem;
+            }
+
+            .action-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="landing-page">
+    <nav class="navbar transparent">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                Campus Shield
+            </a>
+            <div class="nav-menu">
+                <a href="/register" class="nav-link" style="background: white ;color:#667eea; font-weight: 500;">
+                    <i class="fas fa-user-plus"></i> Register
+                </a>
+                <a href="/login" class="btn btn-primary" style="background: white; color: #667eea; border: none;">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="modern-hero">
+        <div class="hero-wrapper">
+            <div class="hero-grid">
+                <div class="hero-left">
+                    <p class="tagline">Your Safety, Our Priority</p>
+                    <p>
+                        A secure and confidential platform to report ragging incidents.
+                        Every report matters, every voice counts. Together, we create a safer campus.
+                    </p>
+
+                    <div class="action-cards">
+                        <a href="/login" class="action-card primary">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <h3>Student Login</h3>
+                            <p>File & track your complaints</p>
+                        </a>
+
+                        <a href="/complaints/anonymous" class="action-card">
+                            <i class="fas fa-user-secret"></i>
+                            <h3>Anonymous Report</h3>
+                            <p>Report without revealing identity</p>
+                        </a>
+                    </div>
+
+                    <a href="/complaints/track" class="quick-link">
+                        <i class="fas fa-search"></i>
+                        <span style="font-weight:bolder;font-size: larger;">Track Anonymous Complaint</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="hero-right">
+                    <div class="stats-card">
+                        <div class="stat-item">
+                            <i class="fas fa-shield-alt" style="font-size: 3rem;"></i>
+                            <h2>100%</h2>
+                            <p>Confidential & Secure</p>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div style="background: #fce7f3; padding: 1.5rem; border-radius: 12px; text-align: center;">
+                                <i class="fas fa-check-circle" style="font-size: 2rem; color: #10b981;"></i>
+                                <h3 style="margin: 0.5rem 0; color: #000000; font-size: 1.1rem; font-weight: 600;">Quick
+                                    Action</h3>
+                                <p style="margin: 0; color: #831843; font-size: 0.9rem; font-weight: 600;">24-48 hrs
+                                    response</p>
+                            </div>
+
+                            <div style="background: #fce7f3; padding: 1.5rem; border-radius: 12px; text-align: center;">
+                                <i class="fas fa-user-shield" style="font-size: 2rem; color: #3b82f6;"></i>
+                                <h3 style="margin: 0.5rem 0; color: #000000; font-size: 1.1rem; font-weight: 600;">
+                                    Protected</h3>
+                                <p style="margin: 0; color: #831843; font-size: 0.9rem; font-weight: 600;">Your identity
+                                    safe</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-section" style="background: #f9fafb; padding: 3rem 2rem;">
+        <div class="container">
+            <h2 class="section-title"
+                style="text-align: center; margin-bottom: 2rem; font-size: 2.5rem; color: #1f2937;">Why Report with
+                Campus Shield?</h2>
+            <div class="info-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto;">
+                <div class="info-card"
+                    style="background: white; padding: 2.5rem; border-radius: 16px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.3s; border-top: 4px solid #667eea; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <div class="info-icon"
+                        style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: white; font-size: 2rem;">
+                        <i class="fas fa-users-slash"></i>
+                    </div>
+                    <h3
+                        style="font-size: 1.5rem; margin-bottom: 1rem; color: #000000; font-weight: 700; text-align: center;">
+                        Stop Ragging
+                    </h3>
+                    <p style="color: #1f2937; line-height: 1.6; text-align: center; font-weight: 500;">Help us create a
+                        safer campus
+                        environment by reporting ragging incidents. Every report makes a difference.</p>
+                </div>
+
+                <div class="info-card"
+                    style="background: white; padding: 2.5rem; border-radius: 16px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.3s; border-top: 4px solid #10b981; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <div class="info-icon"
+                        style="width: 80px; height: 80px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: white; font-size: 2rem;">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3
+                        style="font-size: 1.5rem; margin-bottom: 1rem; color: #000000; font-weight: 700; text-align: center;">
+                        Stay
+                        Anonymous</h3>
+                    <p style="color: #1f2937; line-height: 1.6; text-align: center; font-weight: 500;">Report without
+                        revealing your
+                        identity. Complete anonymity guaranteed with secure tracking IDs.</p>
+                </div>
+
+                <div class="info-card"
+                    style="background: white; padding: 2.5rem; border-radius: 16px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.3s; border-top: 4px solid #f59e0b; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <div class="info-icon"
+                        style="width: 80px; height: 80px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: white; font-size: 2rem;">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3
+                        style="font-size: 1.5rem; margin-bottom: 1rem; color: #000000; font-weight: 700; text-align: center;">
+                        Quick
+                        Response</h3>
+                    <p style="color: #1f2937; line-height: 1.6; text-align: center; font-weight: 500;">All complaints
+                        reviewed within
+                        24-48 hours. Immediate action taken on critical incidents.</p>
+                </div>
+
+                <div class="info-card"
+                    style="background: white; padding: 2.5rem; border-radius: 16px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.3s; border-top: 4px solid #3b82f6; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <div class="info-icon"
+                        style="width: 80px; height: 80px; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: white; font-size: 2rem;">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3
+                        style="font-size: 1.5rem; margin-bottom: 1rem; color: #000000; font-weight: 700; text-align: center;">
+                        Track
+                        Progress</h3>
+                    <p style="color: #1f2937; line-height: 1.6; text-align: center; font-weight: 500;">Monitor your
+                        complaint status in
+                        real-time. Transparent updates at every step.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="/login">
+                            <i class="fas fa-sign-in-alt"></i> Student Login
+                        </a>
+                        <a href="/register">
+                            <i class="fas fa-user-plus"></i> Register
+                        </a>
+                        <a href="/complaints/anonymous">
+                            <i class="fas fa-user-secret"></i> Report Anonymously
+                        </a>
+                        <a href="/complaints/track">
+                            <i class="fas fa-search"></i> Track Complaint
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Emergency</h4>
+                    <div class="emergency-card">
+                        <p class="helpline-number"><i class="fas fa-phone-alt"></i> 1800-180-5522</p>
+                        <a href="mailto:helpline@antiragging.in" class="helpline-email">
+                            <i class="fas fa-envelope"></i> helpline@antiragging.in
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Campus Shield All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

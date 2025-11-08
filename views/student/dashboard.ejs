@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Campus Shield</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                Campus Shield
+            </a>
+            
+            <div class="nav-menu">
+                <a href="/student/dashboard" class="nav-link active">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+                <a href="/student/file-complaint" class="nav-link">
+                    <i class="fas fa-plus-circle"></i> File Complaint
+                </a>
+                <a href="/student/track-complaints" class="nav-link">
+                    <i class="fas fa-search"></i> Track Complaints
+                </a>
+                
+                <div class="nav-user">
+                    <span class="user-badge"><%= user.name.charAt(0).toUpperCase() %></span>
+                    <span class="user-name"><%= user.name %></span>
+                    <a href="/logout" class="btn btn-logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <% if (typeof success !== 'undefined' && success) { %>
+        <div class="alert alert-success">
+            <i class="fas fa-check-circle"></i>
+            <%= success %>
+        </div>
+    <% } %>
+    
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-error">
+            <i class="fas fa-exclamation-circle"></i>
+            <%= error %>
+        </div>
+    <% } %>
+    
+    <main class="dashboard">
+        <div class="dashboard-header">
+            <div>
+                <h1>Welcome, <%= user.name.split(' ')[0] %></h1>
+                <p class="subtitle">Manage and track your complaints</p>
+            </div>
+            <a href="/student/file-complaint" class="btn btn-primary">
+                <i class="fas fa-plus-circle"></i>
+                File New Complaint
+            </a>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="stat-info">
+                    <h3><%= stats.total %></h3>
+                    <p>Total Complaints</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <h3><%= stats.in_progress %></h3>
+                    <p>In Progress</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3><%= stats.resolved %></h3>
+                    <p>Resolved</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon red">
+                    <i class="fas fa-hourglass-half"></i>
+                </div>
+                <div class="stat-info">
+                    <h3><%= stats.pending %></h3>
+                    <p>Pending</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-header">
+                <h2>Recent Complaints</h2>
+                <a href="/student/track-complaints" class="btn btn-outline">
+                    View All
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <% if (complaints.length === 0) { %>
+                <div class="empty-state">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>No complaints yet</h3>
+                    <p>You haven't filed any complaints. Click the button below to file your first complaint.</p>
+                    <a href="/student/file-complaint" class="btn btn-primary">
+                        <i class="fas fa-plus-circle"></i>
+                        File Your First Complaint
+                    </a>
+                </div>
+            <% } else { %>
+                <div class="complaints-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Complaint ID</th>
+                                <th>Title</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Severity</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% complaints.forEach(complaint => { %>
+                                <tr>
+                                    <td><code><%= complaint.complaint_id %></code></td>
+                                    <td><%= complaint.title %></td>
+                                    <td><%= complaint.location %></td>
+                                    <td>
+                                        <span class="badge badge-<%= complaint.status %>">
+                                            <%= complaint.status.replace('_', ' ') %>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-severity-<%= complaint.severity %>">
+                                            <%= complaint.severity %>
+                                        </span>
+                                    </td>
+                                    <td><%= new Date(complaint.created_at).toLocaleDateString() %></td>
+                                    <td>
+                                        <a href="/student/complaint/<%= complaint.complaint_id %>" class="btn btn-sm">
+                                            View
+                                        </a>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } %>
+        </div>
+    </main>
+</body>
+</html>

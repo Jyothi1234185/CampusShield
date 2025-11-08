@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Complaint - Campus Shield</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                Campus Shield
+            </a>
+            
+            <div class="nav-menu">
+                <a href="/student/dashboard" class="nav-link">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+                <a href="/student/file-complaint" class="nav-link active">
+                    <i class="fas fa-plus-circle"></i> File Complaint
+                </a>
+                <a href="/student/track-complaints" class="nav-link">
+                    <i class="fas fa-search"></i> Track Complaints
+                </a>
+                
+                <div class="nav-user">
+                    <span class="user-badge"><%= user.name.charAt(0).toUpperCase() %></span>
+                    <span class="user-name"><%= user.name %></span>
+                    <a href="/logout" class="btn btn-logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <div class="form-container">
+            <div class="form-header">
+                <h1>File a New Complaint</h1>
+                <p>Please provide detailed information about the incident</p>
+            </div>
+            
+            <form action="/complaints/submit" method="POST" class="complaint-form">
+                <div class="form-section">
+                    <h3><i class="fas fa-info-circle"></i> Incident Details</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="incident_date">Date of Incident *</label>
+                            <input type="date" id="incident_date" name="incident_date" required max="<%= new Date().toISOString().split('T')[0] %>">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="incident_time">Time of Incident</label>
+                            <input type="time" id="incident_time" name="incident_time">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="location">Location *</label>
+                            <input type="text" id="location" name="location" placeholder="e.g., Main Building, Hostel Block A" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="department">Department *</label>
+                            <select id="department" name="department" required>
+                                <option value="">Select Department</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Mechanical">Mechanical</option>
+                                <option value="Civil">Civil</option>
+                                <option value="Electrical">Electrical</option>
+                                <option value="Chemical">Chemical</option>
+                                <option value="Information Technology">Information Technology</option>
+                                <option value="Hostel">Hostel</option>
+                                <option value="Common Area">Common Area</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3><i class="fas fa-file-alt"></i> Complaint Information</h3>
+                    
+                    <div class="form-group">
+                        <label for="title">Complaint Title *</label>
+                        <input type="text" id="title" name="title" placeholder="Brief description of the incident" required maxlength="255">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description">Detailed Description *</label>
+                        <textarea id="description" name="description" rows="6" placeholder="Provide a detailed account of what happened..." required></textarea>
+                        <small>Please be as detailed as possible. Include what happened, who was involved, and any other relevant information.</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="severity">Severity Level *</label>
+                        <select id="severity" name="severity" required>
+                            <option value="low">Low - Minor incident</option>
+                            <option value="medium" selected>Medium - Moderate incident</option>
+                            <option value="high">High - Serious incident</option>
+                            <option value="critical">Critical - Very serious/dangerous</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3><i class="fas fa-user-times"></i> Accused Information (Optional)</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="accused_name">Name of Accused</label>
+                            <input type="text" id="accused_name" name="accused_name" placeholder="If known">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="accused_department">Department of Accused</label>
+                            <select id="accused_department" name="accused_department">
+                                <option value="">Select Department</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Mechanical">Mechanical</option>
+                                <option value="Civil">Civil</option>
+                                <option value="Electrical">Electrical</option>
+                                <option value="Chemical">Chemical</option>
+                                <option value="Information Technology">Information Technology</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="accused_year">Year of Accused</label>
+                            <select id="accused_year" name="accused_year">
+                                <option value="">Select Year</option>
+                                <option value="1">1st Year</option>
+                                <option value="2">2nd Year</option>
+                                <option value="3">3rd Year</option>
+                                <option value="4">4th Year</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3><i class="fas fa-users"></i> Witness Information (Optional)</h3>
+                    
+                    <div class="form-group">
+                        <label for="witnesses">Witness Details</label>
+                        <textarea id="witnesses" name="witnesses" rows="3" placeholder="Names and contact information of any witnesses"></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-large">
+                        <i class="fas fa-paper-plane"></i>
+                        Submit Complaint
+                    </button>
+                    <a href="/student/dashboard" class="btn btn-outline">
+                        Cancel
+                    </a>
+                </div>
+                
+                <div class="form-note">
+                    <i class="fas fa-lock"></i>
+                    <strong>Confidential:</strong> Your complaint will be handled with complete confidentiality. 
+                    Only authorized personnel will have access to this information.
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

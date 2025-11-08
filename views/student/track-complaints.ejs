@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Complaints - Campus Shield</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                Campus Shield
+            </a>
+            
+            <div class="nav-menu">
+                <a href="/student/dashboard" class="nav-link">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+                <a href="/student/file-complaint" class="nav-link">
+                    <i class="fas fa-plus-circle"></i> File Complaint
+                </a>
+                <a href="/student/track-complaints" class="nav-link active">
+                    <i class="fas fa-search"></i> Track Complaints
+                </a>
+                
+                <div class="nav-user">
+                    <span class="user-badge"><%= user.name.charAt(0).toUpperCase() %></span>
+                    <span class="user-name"><%= user.name %></span>
+                    <a href="/logout" class="btn btn-logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <div class="page-header">
+            <h1>Track All Complaints</h1>
+            <p>View and monitor the status of all your filed complaints</p>
+        </div>
+        
+        <% if (complaints.length === 0) { %>
+            <div class="empty-state">
+                <i class="fas fa-file-alt"></i>
+                <h3>No complaints found</h3>
+                <p>You haven't filed any complaints yet.</p>
+                <a href="/student/file-complaint" class="btn btn-primary">
+                    <i class="fas fa-plus-circle"></i>
+                    File Your First Complaint
+                </a>
+            </div>
+        <% } else { %>
+            <div class="complaints-list">
+                <% complaints.forEach(complaint => { %>
+                    <div class="complaint-card">
+                        <div class="complaint-card-header">
+                            <div>
+                                <h3><%= complaint.title %></h3>
+                                <p class="complaint-id">
+                                    <i class="fas fa-hashtag"></i>
+                                    <code><%= complaint.complaint_id %></code>
+                                </p>
+                            </div>
+                            <div class="complaint-status">
+                                <span class="badge badge-<%= complaint.status %> badge-large">
+                                    <%= complaint.status.replace('_', ' ').toUpperCase() %>
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="complaint-card-body">
+                            <div class="complaint-info-grid">
+                                <div class="info-item">
+                                    <i class="fas fa-calendar"></i>
+                                    <div>
+                                        <small>Incident Date</small>
+                                        <strong><%= new Date(complaint.incident_date).toLocaleDateString() %></strong>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div>
+                                        <small>Location</small>
+                                        <strong><%= complaint.location %></strong>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <i class="fas fa-building"></i>
+                                    <div>
+                                        <small>Department</small>
+                                        <strong><%= complaint.department %></strong>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <div>
+                                        <small>Severity</small>
+                                        <span class="badge badge-severity-<%= complaint.severity %>">
+                                            <%= complaint.severity.toUpperCase() %>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <% if (complaint.assigned_to_name) { %>
+                                <div class="complaint-assigned">
+                                    <i class="fas fa-user-shield"></i>
+                                    Assigned to: <strong><%= complaint.assigned_to_name %></strong>
+                                </div>
+                            <% } %>
+                        </div>
+                        
+                        <div class="complaint-card-footer">
+                            <small class="text-muted">
+                                <i class="fas fa-clock"></i>
+                                Filed on <%= new Date(complaint.created_at).toLocaleString() %>
+                            </small>
+                            <a href="/student/complaint/<%= complaint.complaint_id %>" class="btn btn-primary btn-sm">
+                                View Details
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+    </main>
+</body>
+</html>

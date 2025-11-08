@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Status - Campus Shield</title>
+    <link rel="stylesheet" href="/css/style.css?v=<%= Date.now() %>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .status-page-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .status-page-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--gray-200);
+        }
+        
+        .status-page-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--gray-900);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                Campus Shield
+            </a>
+            <div class="nav-menu">
+                <a href="/complaints/track" class="nav-link">
+                    <i class="fas fa-search"></i> Track Complaint
+                </a>
+                <a href="/login" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+            </div>
+        </div>
+    </nav>
+    
+    <main class="status-page-container">
+        <div class="status-page-header">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <h1><i class="fas fa-clipboard-check"></i> Complaint Status</h1>
+                </div>
+                <p class="complaint-id" style="font-size: 1.1rem; color: var(--gray-600); margin: 0;">
+                    ID: <code style="background: var(--gray-100); padding: 0.5rem 1rem; border-radius: 6px; font-size: 1rem; font-weight: 600;"><%= complaint.complaint_id %></code>
+                </p>
+            </div>
+        </div>
+        
+        <div class="status-container">
+            <div class="status-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                    <div>
+                        <h2 style="color: white; margin: 0 0 0.5rem 0; font-size: 1.75rem;"><%= complaint.title %></h2>
+                        <p style="margin: 0; opacity: 0.9;">
+                            <i class="fas fa-calendar"></i> 
+                            Incident Date: <%= new Date(complaint.incident_date).toLocaleDateString() %>
+                        </p>
+                    </div>
+                    <% 
+                        let statusColor = '#ef4444'; // red for pending
+                        if (complaint.status === 'resolved') statusColor = '#10b981'; // green
+                        else if (complaint.status === 'under_review' || complaint.status === 'investigating') statusColor = '#3b82f6'; // blue
+                    %>
+                    <span class="badge badge-xl" style="background: white; color: <%= statusColor %>; font-size: 1rem; padding: 0.75rem 1.5rem; font-weight: 600;">
+                        <%= complaint.status.replace('_', ' ').toUpperCase() %>
+                    </span>
+                </div>
+            </div>
+            
+            <div class="status-info-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                <div class="info-card" style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-left: 4px solid #3b82f6;">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div class="info-icon" style="background: #3b82f6; color: white; width: 45px; height: 45px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <small style="display: block; color: var(--gray-600); margin-bottom: 0.25rem;">Location</small>
+                            <strong style="font-size: 1rem;"><%= complaint.location %></strong>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-card" style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-left: 4px solid #10b981;">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div class="info-icon" style="background: #10b981; color: white; width: 45px; height: 45px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div>
+                            <small style="display: block; color: var(--gray-600); margin-bottom: 0.25rem;">Department</small>
+                            <strong style="font-size: 1rem;"><%= complaint.department %></strong>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-card" style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-left: 4px solid #f59e0b;">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div class="info-icon" style="background: #f59e0b; color: white; width: 45px; height: 45px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div>
+                            <small style="display: block; color: var(--gray-600); margin-bottom: 0.25rem;">Severity</small>
+                            <span class="badge badge-severity-<%= complaint.severity %>" style="font-size: 0.9rem;">
+                                <%= complaint.severity.toUpperCase() %>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-section" style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+                <h2 style="margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--gray-200);"><i class="fas fa-history"></i> Status Timeline</h2>
+                <div class="timeline">
+                    <% tracking.forEach((track, index) => { %>
+                        <div class="timeline-item <%= index === 0 ? 'active' : '' %>">
+                            <div class="timeline-icon">
+                                <i class="fas fa-circle"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <strong><%= track.status.replace('_', ' ').toUpperCase() %></strong>
+                                <% if (track.notes) { %>
+                                    <p><%= track.notes %></p>
+                                <% } %>
+                                <small class="text-muted">
+                                    <%= new Date(track.created_at).toLocaleString() %>
+                                </small>
+                            </div>
+                        </div>
+                    <% }) %>
+                </div>
+            </div>
+            
+            <div class="status-footer" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 1.5rem; background: var(--gray-50); border-radius: 10px;">
+                <p class="text-muted" style="margin: 0;">
+                    <i class="fas fa-clock"></i>
+                    Last updated: <%= new Date(complaint.updated_at).toLocaleString() %>
+                </p>
+                <div style="display: flex; gap: 1rem;">
+                    <button onclick="location.reload()" class="btn btn-outline">
+                        <i class="fas fa-sync"></i>
+                        Refresh Status
+                    </button>
+                    <a href="/complaints/track" class="btn btn-primary">
+                        <i class="fas fa-search"></i>
+                        Track Another
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

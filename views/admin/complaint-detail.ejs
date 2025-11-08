@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Details - Admin Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar admin">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                Campus Shield
+            </a>
+            
+            <div class="nav-menu">
+                <a href="/admin/dashboard" class="nav-link">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="/admin/complaints" class="nav-link">
+                    <i class="fas fa-list"></i> All Complaints
+                </a>
+                <a href="/admin/analytics" class="nav-link">
+                    <i class="fas fa-chart-line"></i> Analytics
+                </a>
+                
+                <div class="nav-user">
+                    <span class="user-badge admin"><%= user.name.charAt(0).toUpperCase() %></span>
+                    <span class="user-name"><%= user.name %></span>
+                    <span class="user-role">Admin</span>
+                    <a href="/logout" class="btn btn-logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <% if (typeof success !== 'undefined' && success) { %>
+        <div class="alert alert-success">
+            <i class="fas fa-check-circle"></i>
+            <%= success %>
+        </div>
+    <% } %>
+    
+    <main class="container">
+        <div class="back-link">
+            <a href="/admin/complaints">
+                <i class="fas fa-arrow-left"></i>
+                Back to All Complaints
+            </a>
+        </div>
+        
+        <div class="detail-container">
+            <div class="detail-header">
+                <div>
+                    <h1><%= complaint.title %></h1>
+                    <p class="complaint-id">
+                        <i class="fas fa-hashtag"></i>
+                        <code><%= complaint.complaint_id %></code>
+                    </p>
+                </div>
+                <span class="badge badge-<%= complaint.status %> badge-xl">
+                    <%= complaint.status.replace('_', ' ').toUpperCase() %>
+                </span>
+            </div>
+            
+            <div class="detail-grid">
+                <div class="detail-main">
+                    <div class="detail-section">
+                        <h3><i class="fas fa-user"></i> Reporter Information</h3>
+                        <div class="detail-info-grid">
+                            <% if (complaint.is_anonymous) { %>
+                                <div class="info-item">
+                                    <label>Type</label>
+                                    <value>
+                                        <span class="badge badge-purple">
+                                            <i class="fas fa-user-secret"></i> Anonymous
+                                        </span>
+                                    </value>
+                                </div>
+                                <div class="info-item">
+                                    <label>Name</label>
+                                    <value><%= complaint.anonymous_name || 'Anonymous' %></value>
+                                </div>
+                            <% } else { %>
+                                <div class="info-item">
+                                    <label>Name</label>
+                                    <value><%= complaint.user_name %></value>
+                                </div>
+                                <div class="info-item">
+                                    <label>Student ID</label>
+                                    <value><%= complaint.student_id %></value>
+                                </div>
+                                <div class="info-item">
+                                    <label>Email</label>
+                                    <value><a href="mailto:<%= complaint.user_email %>"><%= complaint.user_email %></a></value>
+                                </div>
+                                <% if (complaint.user_phone) { %>
+                                    <div class="info-item">
+                                        <label>Phone</label>
+                                        <value><a href="tel:<%= complaint.user_phone %>"><%= complaint.user_phone %></a></value>
+                                    </div>
+                                <% } %>
+                            <% } %>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h3><i class="fas fa-info-circle"></i> Incident Information</h3>
+                        <div class="detail-info-grid">
+                            <div class="info-item">
+                                <label>Date</label>
+                                <value><%= new Date(complaint.incident_date).toLocaleDateString() %></value>
+                            </div>
+                            <% if (complaint.incident_time) { %>
+                                <div class="info-item">
+                                    <label>Time</label>
+                                    <value><%= complaint.incident_time %></value>
+                                </div>
+                            <% } %>
+                            <div class="info-item">
+                                <label>Location</label>
+                                <value><%= complaint.location %></value>
+                            </div>
+                            <div class="info-item">
+                                <label>Department</label>
+                                <value><%= complaint.department %></value>
+                            </div>
+                            <div class="info-item">
+                                <label>Severity</label>
+                                <value>
+                                    <span class="badge badge-severity-<%= complaint.severity %>">
+                                        <%= complaint.severity.toUpperCase() %>
+                                    </span>
+                                </value>
+                            </div>
+                            <div class="info-item">
+                                <label>Priority</label>
+                                <value>
+                                    <span class="badge badge-<%= complaint.priority %>">
+                                        <%= complaint.priority.toUpperCase() %>
+                                    </span>
+                                </value>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h3><i class="fas fa-file-alt"></i> Description</h3>
+                        <p class="description-text"><%= complaint.description %></p>
+                    </div>
+                    
+                    <% if (complaint.accused_name) { %>
+                        <div class="detail-section">
+                            <h3><i class="fas fa-user-times"></i> Accused Information</h3>
+                            <div class="detail-info-grid">
+                                <div class="info-item">
+                                    <label>Name</label>
+                                    <value><%= complaint.accused_name %></value>
+                                </div>
+                                <% if (complaint.accused_department) { %>
+                                    <div class="info-item">
+                                        <label>Department</label>
+                                        <value><%= complaint.accused_department %></value>
+                                    </div>
+                                <% } %>
+                                <% if (complaint.accused_year) { %>
+                                    <div class="info-item">
+                                        <label>Year</label>
+                                        <value><%= complaint.accused_year %></value>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </div>
+                    <% } %>
+                    
+                    <% if (complaint.witnesses) { %>
+                        <div class="detail-section">
+                            <h3><i class="fas fa-users"></i> Witnesses</h3>
+                            <p class="description-text"><%= complaint.witnesses %></p>
+                        </div>
+                    <% } %>
+                    
+                    <div class="detail-section admin-section">
+                        <h3><i class="fas fa-cog"></i> Update Complaint Status</h3>
+                        <form action="/admin/complaint/<%= complaint.complaint_id %>/update" method="POST" class="update-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="status">Status</label>
+                                    <select name="status" id="status" class="form-control">
+                                        <option value="pending" <%= complaint.status === 'pending' ? 'selected' : '' %>>Pending</option>
+                                        <option value="under_review" <%= complaint.status === 'under_review' ? 'selected' : '' %>>Under Review</option>
+                                        <option value="investigating" <%= complaint.status === 'investigating' ? 'selected' : '' %>>Investigating</option>
+                                        <option value="resolved" <%= complaint.status === 'resolved' ? 'selected' : '' %>>Resolved</option>
+                                        <option value="rejected" <%= complaint.status === 'rejected' ? 'selected' : '' %>>Rejected</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="priority">Priority</label>
+                                    <select name="priority" id="priority" class="form-control">
+                                        <option value="low" <%= complaint.priority === 'low' ? 'selected' : '' %>>Low</option>
+                                        <option value="normal" <%= complaint.priority === 'normal' ? 'selected' : '' %>>Normal</option>
+                                        <option value="high" <%= complaint.priority === 'high' ? 'selected' : '' %>>High</option>
+                                        <option value="urgent" <%= complaint.priority === 'urgent' ? 'selected' : '' %>>Urgent</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="assigned_to">Assign To</label>
+                                    <select name="assigned_to" id="assigned_to" class="form-control">
+                                        <option value="">Unassigned</option>
+                                        <% admins.forEach(admin => { %>
+                                            <option value="<%= admin.id %>" <%= complaint.assigned_to === admin.id ? 'selected' : '' %>>
+                                                <%= admin.name %>
+                                            </option>
+                                        <% }) %>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="admin_notes">Admin Notes</label>
+                                <textarea name="admin_notes" id="admin_notes" rows="4" class="form-control" placeholder="Add notes about this complaint..."><%= complaint.admin_notes || '' %></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="resolution_details">Resolution Details</label>
+                                <textarea name="resolution_details" id="resolution_details" rows="4" class="form-control" placeholder="Describe how this complaint was resolved..."><%= complaint.resolution_details || '' %></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Update Complaint
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <% if (complaint.admin_notes) { %>
+                        <div class="detail-section">
+                            <h3><i class="fas fa-sticky-note"></i> Admin Notes</h3>
+                            <p class="description-text"><%= complaint.admin_notes %></p>
+                        </div>
+                    <% } %>
+                    
+                    <% if (complaint.resolution_details) { %>
+                        <div class="detail-section resolution">
+                            <h3><i class="fas fa-check-circle"></i> Resolution</h3>
+                            <p class="description-text"><%= complaint.resolution_details %></p>
+                        </div>
+                    <% } %>
+                </div>
+                
+                <div class="detail-sidebar">
+                    <div class="sidebar-section">
+                        <h3><i class="fas fa-history"></i> Status History</h3>
+                        <div class="timeline">
+                            <% tracking.forEach((track, index) => { %>
+                                <div class="timeline-item <%= index === 0 ? 'active' : '' %>">
+                                    <div class="timeline-icon">
+                                        <i class="fas fa-circle"></i>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <strong><%= track.status.replace('_', ' ').toUpperCase() %></strong>
+                                        <% if (track.notes) { %>
+                                            <p><%= track.notes %></p>
+                                        <% } %>
+                                        <% if (track.changed_by_name) { %>
+                                            <small>By <%= track.changed_by_name %></small>
+                                        <% } %>
+                                        <small class="text-muted">
+                                            <%= new Date(track.created_at).toLocaleString() %>
+                                        </small>
+                                    </div>
+                                </div>
+                            <% }) %>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-section">
+                        <h3><i class="fas fa-info"></i> Details</h3>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <label>Submitted On</label>
+                                <value><%= new Date(complaint.created_at).toLocaleString() %></value>
+                            </div>
+                            <div class="info-item">
+                                <label>Last Updated</label>
+                                <value><%= new Date(complaint.updated_at).toLocaleString() %></value>
+                            </div>
+                            <% if (complaint.assigned_to_name) { %>
+                                <div class="info-item">
+                                    <label>Assigned To</label>
+                                    <value><%= complaint.assigned_to_name %></value>
+                                </div>
+                            <% } %>
+                            <% if (complaint.resolved_at) { %>
+                                <div class="info-item">
+                                    <label>Resolved On</label>
+                                    <value><%= new Date(complaint.resolved_at).toLocaleString() %></value>
+                                </div>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
